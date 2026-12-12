@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: signsense
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: LLM_BASE_URL
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_MODEL
+        value: qwen4-9
+      - key: ASR_MODEL
+        value: whisper
+      - key: TTS_MODEL
+        value: omnivoice
+      - key: TTS_VOICE
+        value: ""
+      - key: ASR_BASE_URL
+        sync: false
+      - key: ASR_API_KEY
+        sync: false
+      - key: TTS_BASE_URL
+        sync: false
+      - key: TTS_API_KEY
+        sync: false

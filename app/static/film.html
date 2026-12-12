@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SignSense – филм (извор)</title>
+<link rel="stylesheet" href="/static/vendor/fonts/manrope.css">
+<script type="importmap">{"imports":{"three":"/static/vendor/three/three.module.min.js","three/addons/":"/static/vendor/three/addons/"}}</script>
+<style>
+  :root { --ink: #0b151c; --teal: #0b6e63; --teal-2: #0e9f8e; --teal-3: #2dd4bf; --amber: #f59e0b; --amber-2: #fbbf24; --blue: #3b5bdb; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  body { font-family: "Manrope", system-ui, sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, p { margin: 0; }
+  #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0; background: var(--ink); }
+  .scene { position: absolute; inset: 0; opacity: 0; overflow: hidden; background: radial-gradient(1400px 900px at 70% 10%, #17313d, var(--ink) 70%); }
+  .abs { position: absolute; }
+  .bg { position: absolute; inset: -4%; width: 108%; height: 108%; background-size: cover; background-position: center; object-fit: cover; }
+  .shade { position: absolute; inset: 0; }
+  .sl { background: linear-gradient(90deg, rgba(6,12,17,.94), rgba(6,12,17,.6) 52%, rgba(6,12,17,.1)); }
+  .sb { background: linear-gradient(0deg, rgba(6,12,17,.9), rgba(6,12,17,.15) 60%, rgba(6,12,17,.45)); }
+  .sd { background: rgba(6,12,17,.62); }
+  .big { font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+  .mid { position: absolute; left: 0; right: 0; text-align: center; }
+  .am { color: var(--amber-2); } .te { color: var(--teal-3); }
+  .g3 { position: absolute; }
+  #captions { position: absolute; left: 100px; right: 100px; bottom: 46px; z-index: 6; text-align: center; }
+  #captions span { font-size: 34px; font-weight: 700; padding: 10px 24px; border-radius: 14px; background: rgba(5,10,14,.72); display: inline-block; }
+  #captions .product { background: var(--amber); color: #1a1205; }
+  #brand { position: absolute; left: 64px; top: 46px; display: flex; align-items: center; gap: 14px; font-weight: 800; font-size: 32px; z-index: 5; }
+  #brand svg { width: 50px; height: 50px; color: var(--teal-2); }
+  #concept { position: absolute; right: 64px; top: 56px; font-size: 19px; font-weight: 700; color: rgba(255,255,255,.6); z-index: 5; text-shadow: 0 1px 6px #000; }
+  #progress { position: absolute; left: 0; bottom: 0; height: 7px; background: linear-gradient(90deg, var(--teal-2), var(--amber)); z-index: 7; }
+  .ring { position: absolute; border-radius: 50%; border: 5px solid var(--amber-2); }
+
+  .note { right: 170px; top: 170px; width: 540px; height: 660px; padding: 70px 52px; background: #fffdf3; border-radius: 6px; background-image: repeating-linear-gradient(transparent 0 58px, #dbe6f0 58px 60px); box-shadow: 0 50px 100px rgba(0,0,0,.6); }
+  .hw { font-family: "Segoe Print", "Comic Sans MS", cursive; font-size: 44px; color: #1e3a8a; margin: 0 0 22px; white-space: nowrap; }
+  .hw.red { color: #b91c1c; font-weight: 700; font-size: 56px; } .hw.doc { color: #475569; font-size: 33px; white-space: normal; margin-top: 40px; }
+  .dots { display: grid; grid-template-columns: repeat(20, 1fr); gap: 12px; width: 800px; }
+  .dots i { aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,.24); } .dots i.one { background: var(--amber); box-shadow: 0 0 40px var(--amber); }
+  .hbar { height: 60px; border-radius: 14px; background: rgba(255,255,255,.16); overflow: hidden; } .hbar i { display: block; height: 100%; background: var(--amber); }
+
+  .phone { --w: 330px; position: absolute; width: var(--w); aspect-ratio: 9 / 18.6; border-radius: calc(var(--w) * .17); padding: calc(var(--w) * .028); background: linear-gradient(135deg, #8c949b, #2b3238 22%, #14181c 50%, #3c444b 80%, #9aa2a8); box-shadow: 0 50px 90px rgba(0,0,0,.55); }
+  .scr { position: relative; height: 100%; border-radius: calc(var(--w) * .145); overflow: hidden; border: 7px solid #050708; padding: calc(var(--w) * .2) calc(var(--w) * .07) 0; background: linear-gradient(170deg, #f6f8ff, #dfe6ff); color: #10202b; }
+  .scr::after { content: ""; position: absolute; inset: 0; background: linear-gradient(118deg, rgba(255,255,255,.5), rgba(255,255,255,.08) 28%, transparent 29%); }
+  .isl { position: absolute; left: 33%; width: 34%; top: calc(var(--w) * .05); height: calc(var(--w) * .085); border-radius: 99px; background: #050708; }
+  .scr b { font-size: calc(var(--w) * .085); color: var(--teal); } .crd { margin-top: 16px; background: #fff; border-radius: 28px; padding: 22px; min-height: 46%; box-shadow: 0 10px 26px rgba(59,91,219,.18); }
+  .crd small { display: block; font-size: 16px; font-weight: 800; color: var(--blue); margin-bottom: 8px; } .crd p { font-size: calc(var(--w) * .105); font-weight: 800; line-height: 1.2; }
+  .mic { position: absolute; left: 50%; bottom: 40px; width: 84px; height: 84px; margin-left: -42px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #6b8bff, #2f4fd0); }
+
+  .glass { background: rgba(8,16,22,.66); border: 2px solid rgba(255,255,255,.16); border-radius: 30px; backdrop-filter: blur(16px); }
+  .lab { font-size: 21px; font-weight: 800; letter-spacing: .1em; color: var(--teal-3); }
+  .chips { display: flex; gap: 12px; margin-top: 14px; } .chip { font-size: 30px; font-weight: 800; padding: 9px 20px; border-radius: 14px; background: #d9f7f2; color: var(--teal); }
+  .opts { display: flex; gap: 24px; margin-top: 34px; } .opt { font-size: 52px; font-weight: 800; padding: 20px 40px; border-radius: 22px; background: rgba(255,255,255,.1); border: 3px solid rgba(255,255,255,.22); } .opt.best { background: var(--amber); border-color: var(--amber); color: #1a1205; }
+  .srow { display: grid; grid-template-columns: 1fr 90px 1fr 90px 1fr; align-items: center; left: 130px; right: 130px; top: 590px; } .sc { text-align: center; padding: 36px; } .sc b { font-size: 48px; display: block; } .sc span { font-size: 28px; color: var(--teal-3); font-weight: 700; } .arr { text-align: center; font-size: 76px; font-weight: 800; color: var(--amber); }
+  .clip { position: absolute; left: 0; top: 0; width: 1080px; height: 1080px; object-fit: cover; -webkit-mask-image: linear-gradient(90deg, #000 62%, transparent 98%); mask-image: linear-gradient(90deg, #000 62%, transparent 98%); }
+  #askBg { -webkit-mask-image: radial-gradient(ellipse closest-side, #000 72%, transparent 100%); mask-image: radial-gradient(ellipse closest-side, #000 72%, transparent 100%); } #s-ask { background: #0a0e15; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="currentColor"/><path d="M12 28V16m5 12V12m5 16V13m5 15v-9" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M31 14c2 2 2 6 0 8m2.5-10.5c3.5 3.5 3.5 9.5 0 13" stroke="#fbbf24" stroke-width="2" fill="none" stroke-linecap="round"/></symbol></defs></svg>
+<div id="stage">
+  <section class="scene" id="s-open">
+    <video class="bg" id="vOpen" muted playsinline preload="auto" src="/static/media/ai/sign2.mp4"></video><div class="shade sb"></div><div class="shade" style="background:linear-gradient(90deg,rgba(6,12,17,.78),transparent 46%)"></div>
+    <h1 class="abs big" id="o1" style="left:110px;top:200px;font-size:150px">Таа е<br>глува.</h1>
+    <div class="abs" id="oSay" style="left:110px;top:215px;width:760px;background:#fff;color:#10202b;border-radius:40px;padding:38px 46px;box-shadow:0 30px 80px rgba(0,0,0,.5)"><p style="font-size:26px;font-weight:800;color:#b45309;letter-spacing:.06em">🔊 НЕЈЗИНИТЕ РАКАВИЦИ</p><p style="font-size:64px;font-weight:800;line-height:1.1;margin-top:10px">„Здраво, сакам лек за болка во главата.“</p></div>
+    <h1 class="abs big" id="o2" style="left:110px;top:200px;font-size:130px">Ова е<br><span class="am">нејзиниот<br>глас.</span></h1>
+  </section>
+  <section class="scene" id="s-hook">
+    <div class="bg" data-img="night"></div><div class="shade sl"></div>
+    <h1 class="abs big" id="h1" style="left:130px;top:370px;width:1150px;font-size:170px">А без него?</h1>
+    <h1 class="abs big am" id="h2" style="left:130px;top:340px;width:1200px;font-size:150px">Никој не ве разбира.</h1>
+  </section>
+  <section class="scene" id="s-paper">
+    <div class="bg slam" data-img="pharmacy"></div><div class="bg slam" data-img="bus"></div><div class="bg slam" data-img="doctor"></div>
+    <div class="shade sd"></div>
+    <h1 class="mid big sw" style="top:390px;font-size:260px">Аптека.</h1><h1 class="mid big sw" style="top:390px;font-size:260px">Автобус.</h1><h1 class="mid big sw" style="top:390px;font-size:260px">Лекар.</h1><h1 class="mid big sw am" style="top:390px;font-size:260px">Секој ден.</h1>
+    <div id="paperB" class="shade"><div class="bg" data-img="note"></div><div class="shade sl"></div>
+      <h1 class="abs big" id="pq" style="left:130px;top:290px;font-size:110px">А решението?</h1>
+      <h1 class="abs big am" id="pa" style="left:130px;top:440px;font-size:170px">Ливче<br>хартија.</h1>
+      <div class="abs note" id="note"><p class="hw">Ме боли тука ↓</p><p class="hw">од вчера… треска?</p><p class="hw red">алергија!!</p><p class="hw doc">Amoxicillin 3×1 p.c. — контрола за 7 дена</p></div></div>
+  </section>
+  <section class="scene" id="s-numbers">
+    <div id="nA" class="shade"><div class="abs dots" id="fdots" style="left:130px;top:230px"></div>
+      <div class="abs big" id="nR" style="left:1060px;top:215px;font-size:240px">1 : <span id="n200">200</span></div>
+      <div class="abs" id="nH" style="left:1066px;top:500px;width:720px"><p class="big" style="font-size:96px"><span id="n30">30</span> часа</p><p style="font-size:34px;color:#b9c6c8;font-weight:700;margin:12px 0 22px">толкување годишно, од 8.760</p><div class="hbar"><i id="hfree"></i></div></div></div>
+    <div class="shade" id="nB" style="background:#05090c"><h1 class="mid big" id="nb1" style="top:290px;font-size:220px">Премалку.</h1><h1 class="mid big am" id="nb2" style="top:560px;font-size:170px">Многу премалку.</h1></div>
+  </section>
+  <section class="scene" id="s-kit">
+    <div id="kA" class="shade"><div class="g3" id="kPair" style="left:760px;top:90px;width:1120px;height:800px"></div>
+      <div class="abs" id="kLogo" style="left:110px;top:350px"><svg style="width:150px;height:150px;color:var(--teal-2)"><use href="#logo"/></svg><h1 class="big" style="font-size:132px;margin-top:18px">SignSense</h1></div></div>
+    <div id="kB" class="shade">
+      <div class="g3 kobj" id="kGlove" style="left:20px;top:140px;width:760px;height:620px"></div>
+      <div class="kobj abs" style="left:730px;top:150px;width:600px;height:600px"><i class="ring"></i><i class="ring"></i><i class="ring"></i><div class="g3" id="kSpk" style="left:70px;top:70px;width:460px;height:460px"></div></div>
+      <div class="kobj abs" style="left:1390px;top:120px"><div class="phone" style="--w:320px"><div class="scr"><i class="isl"></i><b>SignSense</b><div class="crd"><small>СОГОВОРНИКОТ РЕЧЕ</small><p id="kPh" data-text="Повелете, еве го лекот."></p></div><i class="mic"></i></div></div></div>
+      <h2 class="abs big kt" style="left:90px;width:620px;top:830px;font-size:54px;text-align:center">Знакувате.</h2><h2 class="abs big kt am" style="left:700px;width:660px;top:830px;font-size:54px;text-align:center">Звучникот зборува.</h2><h2 class="abs big kt" style="left:1250px;width:620px;top:830px;font-size:54px;text-align:center;color:#9db2ff">Телефонот пишува.</h2>
+    </div>
+  </section>
+  <section class="scene" id="s-flow">
+    <video class="clip" style="object-position:78% 50%" id="vTalk" muted playsinline preload="auto" src="/static/media/ai/sign2.mp4"></video><div class="shade" style="background:linear-gradient(90deg,transparent 30%,rgba(6,12,17,.35) 60%)"></div>
+    <div class="g3" id="fGlove" style="left:930px;top:110px;width:600px;height:430px"></div>
+    <div class="g3" id="fSpk" style="left:1530px;top:170px;width:290px;height:290px"></div><i class="ring fr"></i><i class="ring fr"></i>
+    <div class="abs glass" id="fA" style="left:960px;top:560px;width:880px;padding:24px 30px"><div class="lab">ДВЕТЕ РАКАВИЦИ</div><div class="chips" id="fchips"><span class="chip">ЗДРАВО</span><span class="chip">ЈАС</span><span class="chip">ЛЕК</span><span class="chip">БОЛКА</span><span class="chip">ГЛАВА</span></div></div>
+    <div class="abs glass" id="fB" style="left:960px;top:730px;width:880px;padding:24px 30px;min-height:170px"><div class="lab">VEZILKA · qwen4-9 → OmniVoice</div><p id="fsent" data-text="„Здраво, сакам лек за болка во главата.“" style="font-size:42px;font-weight:800;line-height:1.2;margin-top:8px"></p></div>
+  </section>
+  <section class="scene" id="s-read">
+    <video class="bg" id="vRead" style="inset:0;width:100%;height:100%" muted playsinline preload="auto" src="/static/media/ai/read.mp4"></video><div class="shade" style="background:linear-gradient(270deg,rgba(6,12,17,.8),transparent 42%)"></div>
+    <h1 class="abs big" id="r1" style="right:80px;top:330px;font-size:118px;text-align:right">Тој<br>зборува.</h1><h1 class="abs big am" id="r2" style="right:80px;top:600px;font-size:118px;text-align:right">Таа<br>чита.</h1>
+  </section>
+  <section class="scene" id="s-trust">
+    <video class="clip" style="object-position:26% 50%" id="vClose" muted playsinline preload="auto" src="/static/media/ai/hands2.mp4"></video><div class="shade" style="background:linear-gradient(90deg,transparent,transparent)"></div>
+    <div class="abs glass" id="tD" style="right:110px;top:210px;width:960px;padding:46px 52px"><p style="font-size:60px;font-weight:800">Дали мислевте…?</p><div class="opts"><span class="opt">ЛЕК</span><span class="opt">АЛЕРГИЈА</span><span class="opt">ВОДА</span></div></div>
+    <h1 class="abs big" id="tN" style="right:110px;width:960px;top:560px;font-size:118px">Никогаш<br><span class="am">не погодуваат.</span></h1>
+  </section>
+  <section class="scene" id="s-state">
+    <div id="sB" class="shade"><div class="bg" data-img="shop"></div><div class="shade sd"></div><h1 class="mid big am" id="sG" style="top:250px;font-size:104px">Секој глув човек добива глас.</h1>
+      <div class="abs srow" id="sR" style="top:500px"><div class="sc glass"><b>Државата</b><span>го вклучува</span></div><div class="arr">→</div><div class="sc glass"><b>Сојузот</b><span>го подесува</span></div><div class="arr">→</div><div class="sc glass"><b>Човекот</b><span>добива глас</span></div></div></div>
+  </section>
+  <section class="scene" id="s-ask">
+    <div class="bg" id="askBg" data-img="hero" style="left:850px;top:40px;width:1160px;height:1040px;background-size:1300px auto;background-position:50% 50%;background-repeat:no-repeat"></div><div class="shade" style="background:linear-gradient(90deg,rgba(6,12,17,.6),transparent 60%)"></div>
+    <div class="abs" id="aC" style="left:130px;top:210px"><div style="display:flex;align-items:center;gap:26px"><svg style="width:110px;height:110px;color:var(--teal-2)"><use href="#logo"/></svg><h1 class="big" style="font-size:120px">SignSense</h1></div>
+      <h1 class="big" style="font-size:140px;margin-top:56px">Твоите раце.</h1><h1 class="big am" style="font-size:140px;margin-top:14px">Твојот глас.</h1><p style="margin-top:54px;font-size:32px;font-weight:700;color:#b9c6c8">Тим 53 · АЈ ХАК – VEZILKA Хакатон 2026</p></div>
+  </section>
+  <div id="brand"><svg><use href="#logo"/></svg>SignSense</div><div id="concept">Концепт-визуелизација · слики генерирани со AI</div><div id="captions"></div><div id="progress"></div>
+</div>
+<script src="/static/glove.js"></script>
+<script type="module" src="/static/glove3d.js"></script>
+<script src="/static/film.js"></script>
+</body>
+</html>

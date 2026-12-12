@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SignSense – демо во живо</title>
+<meta name="description" content="Личен комплет за глуви лица: ракавица и звучник што зборуваат на македонски, и апликација што го прикажува одговорот како текст.">
+<link rel="stylesheet" href="/static/vendor/fonts/manrope.css">
+<link rel="stylesheet" href="/static/style.css">
+<script type="importmap">{"imports":{"three":"/static/vendor/three/three.module.min.js","three/addons/":"/static/vendor/three/addons/"}}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6e63'/%3E%3Cpath d='M10 22V12m4 10V9m4 13V10m4 12v-8' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+      <rect width="40" height="40" rx="11" fill="currentColor"/>
+      <path d="M12 28V16m5 12V12m5 16V13m5 15v-9" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      <path d="M31 14c2 2 2 6 0 8m2.5-10.5c3.5 3.5 3.5 9.5 0 13" stroke="#fbbf24" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <h1>SignSense</h1>
+      <p class="tagline">Твоите раце. Твојот глас.</p>
+    </div>
+  </div>
+  <div class="status" id="status">
+    <span class="pill" id="pill-llm" title="Јазичен модел">LLM …</span>
+    <span class="pill" id="pill-tts" title="Текст во говор">TTS …</span>
+    <span class="pill" id="pill-asr" title="Говор во текст">ASR …</span>
+  </div>
+  <div class="modes">
+    <div class="scenarios" id="scenarios" role="group" aria-label="Изберете ситуација">
+      <button data-s="apteka">💊 Аптека</button>
+      <button data-s="avtobus">🚌 Автобус</button>
+      <button data-s="prodavnica">🛍️ Продавница</button>
+      <button data-s="lekar">🩺 Лекар</button>
+    </div>
+    <button class="play" id="btn-play">▶ Пушти</button>
+  </div>
+</header>
+
+<div class="notice" role="note">
+  <b>Концепт-прототип.</b> Ракавиците и звучникот се симулирани на екранот. Сите ВИ-модели се <u>VEZILKA</u> и работат во живо: qwen4-9 (реченици), OmniVoice (глас), Whisper MK (говор → текст). Знаците се илустративни: вистинските ќе ги снимаме со глувата заедница.
+  <a href="/">← За SignSense</a>
+</div>
+
+<main class="stage">
+  <!-- PATIENT -->
+  <section class="panel patient" aria-labelledby="h-patient">
+    <div class="panel-head">
+      <span class="role-dot patient-dot"></span>
+      <h2 id="h-patient">Корисник <small>две ракавици + звучник</small></h2>
+      <span class="ble" id="ble"><i></i> <span id="bleText">Ракавици: поврзани <em>(симулирано)</em></span></span>
+    </div>
+
+    <div class="glove-card">
+      <div id="hand" role="img" aria-label="Двете ракавици"><div class="gv-pics"><img class="gv" data-pose="rest" src="/static/media/glove/rest.webp" alt="" fetchpriority="high"></div></div>
+      <div class="sensors">
+        <div class="sensor-head">Сензори во живо <span id="hz">50 Hz</span></div>
+        <div id="bars"></div>
+        <canvas id="spark" width="360" height="90" aria-label="Графикон на сензорите"></canvas>
+        <div class="imu-read" id="imuRead">roll 0° · pitch 0° · yaw 0°</div>
+      </div>
+    </div>
+    <div class="speaker" id="spk" aria-live="polite">
+      <div class="spk-dev" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span><div id="spk3d"></div></div>
+      <div class="spk-body">
+        <div class="spk-label">Звучник</div>
+        <div class="spk-text" id="spkText">Чека знак…</div>
+      </div>
+    </div>
+
+    <div class="utter">
+      <div class="utter-head">
+        <span>Препознаени знаци</span>
+      </div>
+      <div class="chips" id="chips"><span class="placeholder">Знаците ќе се појават тука…</span></div>
+      <div class="didyou hidden" id="didyou" role="dialog" aria-live="assertive"></div>
+    </div>
+  </section>
+
+  <!-- CONVERSATION -->
+  <section class="panel convo" aria-labelledby="h-convo">
+    <div class="panel-head">
+      <h2 id="h-convo">Разговор</h2>
+      <span class="lat" id="lat"></span>
+    </div>
+    <div class="log" id="log" aria-live="polite">
+    </div>
+    <button class="sound-hint hidden" id="soundHint" onclick="this.classList.add('hidden')">🔇 Прелистувачот го блокира звукот. Кликнете тука за да слушате.</button>
+    <div class="convo-foot">
+      <span>🔒 Ништо не се зачувува · обработка само во меморија</span>
+    </div>
+  </section>
+
+  <!-- PHONE -->
+  <section class="panel doctor" aria-labelledby="h-doctor">
+    <div class="panel-head">
+      <span class="role-dot doctor-dot"></span>
+      <h2 id="h-doctor">Телефон <small>одговорот како текст</small></h2>
+    </div>
+    <div class="phone">
+      <div class="phone-notch"></div>
+      <div class="phone-top"><b>SignSense</b><span>🔋 ракавици 86%</span></div>
+      <div class="bigread" id="bigread" aria-live="polite">
+        <div class="bigread-label"><span id="partnerName">Соговорник</span> рече:</div>
+        <div class="bigread-text" id="bigreadText">—</div>
+      </div>
+      <div class="phone-wave" id="phoneWave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+</main>
+
+<script src="/static/glove.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

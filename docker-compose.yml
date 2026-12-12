@@ -1,0 +1,21 @@
+services:
+  web:
+    build: .
+    cpus: 1.0
+    mem_limit: 1g
+    environment:
+      - LLM_BASE_URL=${LLM_BASE_URL:-https://litellm.vezilka.ai/v1}
+      - LLM_API_KEY=${LITELLM_API_KEY}
+      - LLM_MODEL=${LLM_MODEL:-qwen4-9}
+      - ASR_BASE_URL=${ASR_BASE_URL:-https://litellm.vezilka.ai/v1}
+      - ASR_API_KEY=${LITELLM_API_KEY}
+      - ASR_MODEL=${ASR_MODEL:-whisper}
+      - TTS_BASE_URL=${TTS_BASE_URL:-https://litellm.vezilka.ai/v1}
+      - TTS_API_KEY=${LITELLM_API_KEY}
+      - TTS_MODEL=${TTS_MODEL:-omnivoice}
+      - TTS_VOICE=${TTS_VOICE:-}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

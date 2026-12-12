@@ -1,0 +1,10 @@
+.venv
+.env
+.git
+.idea
+__pycache__
+*.pdf
+*.pptx
+docs
+.stack-data
+keys.png

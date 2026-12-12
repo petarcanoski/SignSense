@@ -1,0 +1,16 @@
+# secrets
+.env
+.env.*
+!.env.example
+keys.png
+
+# local
+.venv/
+__pycache__/
+.stack-data/
+.idea/
+
+# private or not ours to publish
+*.pdf
+*.pptx
+Resources.md
