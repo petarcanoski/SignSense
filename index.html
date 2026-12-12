@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+<script src="/SignSense/static/pages.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SignSense – Твоите раце. Твојот глас.</title>
+<meta name="description" content="SignSense: глув човек знакува, ракавиците зборуваат, телефонот го пишува одговорот. Со моделите на VEZILKA.">
+<meta property="og:title" content="SignSense – Твоите раце. Твојот глас.">
+<meta property="og:description" content="Знакувате. Звучникот зборува. Телефонот пишува.">
+<meta property="og:image" content="/SignSense/static/media/poster.jpg">
+<link rel="stylesheet" href="/SignSense/static/vendor/fonts/manrope.css">
+<link rel="stylesheet" href="/SignSense/static/landing.css">
+<script type="importmap">{"imports":{"three":"/SignSense/static/vendor/three/three.module.min.js","three/addons/":"/SignSense/static/vendor/three/addons/"}}</script>
+<link rel="preload" as="image" href="/SignSense/static/media/glove/open.webp" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="/SignSense/static/vendor/fonts/manrope-cyrillic.woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6e63'/%3E%3Cpath d='M10 22V12m4 10V9m4 13V10m4 12v-8' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<!-- Shared SVG art -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo" viewBox="0 0 40 40">
+      <rect width="40" height="40" rx="11" fill="currentColor"/>
+      <path d="M12 28V16m5 12V12m5 16V13m5 15v-9" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      <path d="M31 14c2 2 2 6 0 8m2.5-10.5c3.5 3.5 3.5 9.5 0 13" stroke="#fbbf24" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="SignSense – почеток">
+    <svg class="logo"><use href="#logo"/></svg>
+    <span>SignSense</span>
+  </a>
+  <nav class="links" aria-label="Делови">
+    <a href="#problem">Проблемот</a>
+    <a href="#solution">Комплетот</a>
+    <a href="#how">Како работи</a>
+    <a href="#demo">Демо</a>
+    <a href="#video">Видео</a>
+    <a href="#model">Моделот</a>
+  </nav>
+  <a class="btn btn-small" href="/SignSense/demo.html">Демо во живо →</a>
+</header>
+
+<main id="top">
+
+<!-- 1. HERO: the whole product in one line of pictures -->
+<section class="hero dark" aria-labelledby="hero-title">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1 id="hero-title">Твоите раце. <span class="accent">Твојот глас.</span></h1>
+    <p class="lead">Глув човек <b>знакува</b>. Ракавиците <b>зборуваат</b>. Телефонот го <b>пишува одговорот</b>.</p>
+    <div class="story" role="img" aria-label="Три чекори: човекот знакува со двете ракавици, звучникот го кажува тоа на глас, а телефонот го пишува одговорот.">
+      <div class="st st1">
+        <div class="st-art"><div class="g3 hero-glove" data-hand="hero"><div class="gv-pics"><img class="gv" data-pose="open" src="/SignSense/static/media/glove/open.webp" alt="" fetchpriority="high"></div></div></div>
+        <div class="st-cap"><i>1</i><b>Знакува</b><span class="hero-signs">АВТОБУС · ЦЕНТАР</span></div>
+      </div>
+      <div class="st-arrow">→</div>
+      <div class="st st2">
+        <div class="st-art"><div class="hero-bubble"><b class="hero-say">„Дали оди до центарот?“</b></div><div class="hero-speaker"><i class="ring"></i><i class="ring"></i><i class="ring"></i><div class="g3" data-speaker="hero"><div class="gv-pics"><img class="gv" data-pose="speaker" src="/SignSense/static/media/glove/speaker.webp" alt="" fetchpriority="high"></div></div></div></div>
+        <div class="st-cap"><i class="a">2</i><b>Се слуша</b><span>на македонски</span></div>
+      </div>
+      <div class="st-arrow">→</div>
+      <div class="st st3">
+        <div class="st-art"><div class="phone hero-phone"><div class="phone-screen"><i class="island"></i><b class="ph-brand">SignSense</b><div class="ph-card"><small>ОДГОВОР</small><p class="hero-reply">Да, третата станица.</p></div><i class="ph-mic"></i></div></div></div>
+        <div class="st-cap"><i class="b">3</i><b>Се чита</b><span>одговорот</span></div>
+      </div>
+    </div>
+    <div class="hero-foot">
+      <div class="cta-row"><a class="btn" href="#demo">Види го демото</a><a class="btn btn-ghost" href="#video">▶ Гледај видео</a></div>
+      <div class="model-badges" id="heroBadges" aria-live="polite"><span class="badge" data-k="llm"><i></i>VEZILKA qwen4-9</span><span class="badge" data-k="tts"><i></i>VEZILKA OmniVoice</span><span class="badge" data-k="asr"><i></i>VEZILKA Whisper MK</span></div>
+    </div>
+    <p class="tiny">Тим 53 · АЈ ХАК – VEZILKA Хакатон 2026 · Комплетот е концепт-визуелизација</p>
+  </div>
+</section>
+
+<!-- 2. IMAGINE + PAPER NOTE -->
+<section class="bleed imagine" id="imagine" aria-labelledby="imagine-title">
+  <div class="bleed-img" style="background-image:url(/SignSense/static/media/ai/night.webp)"></div>
+  <div class="wrap">
+    <h2 id="imagine-title" class="huge">Знаете што сакате да кажете.<br><span class="accent">Никој не ве разбира.</span></h2>
+    <p class="places">Во <span class="place-cycle" id="placeCycle">аптека</span>.</p>
+  </div>
+</section>
+
+<section class="bleed paper" id="problem" aria-labelledby="paper-title">
+  <div class="bleed-img" style="background-image:url(/SignSense/static/media/ai/note.webp)"></div>
+  <div class="wrap split">
+    <div class="paper-copy">
+      <p class="eyebrow">ДЕНЕС, РЕШЕНИЕТО Е</p>
+      <h2 id="paper-title" class="huge">Ливче хартија.</h2>
+      <blockquote class="reveal">„Ќе напишам на ливче, но не можам да разберам што ми пишува назад.“
+        <cite>Васко Марков, здружение на глуви „Тишина“</cite></blockquote>
+      <p class="source light">Извор: Само прашај, „Во светот на тишината“ (samoprasaj.mk). Ливчето и фотографиите се илустрација.</p>
+    </div>
+    <div class="note-wrap" aria-hidden="true">
+      <div class="note" id="note">
+        <p class="hw hw1">Ме боли тука ↓</p>
+        <p class="hw hw2">од вчера… треска?</p>
+        <p class="hw hw3">алергија!!</p>
+        <p class="hw hw4 doc">Amoxicillin 3×1 p.c.<br>— контрола за 7 дена</p>
+        <span class="note-q">?</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. NUMBERS -->
+<section class="numbers dark" aria-labelledby="num-title">
+  <div class="wrap">
+    <h2 id="num-title" class="huge">Не е доволно. <span class="accent">Ни приближно.</span></h2>
+    <div class="num-grid">
+      <div class="num-card">
+        <div class="dots" id="dots" aria-label="200 точки, една светнува: еден толкувач на околу 200 глуви лица"></div>
+        <p class="stat"><b data-count="1">1</b> : <b data-count="200">200</b></p>
+        <p>Еден толкувач. Двесте глуви лица.</p>
+      </div>
+      <div class="num-card">
+        <div class="hours">
+          <div class="hours-bar"><span class="hours-free" id="hoursFree"></span></div>
+          <div class="hours-legend"><span><i class="sw amber"></i>30 часа загарантирано толкување</span><span><i class="sw"></i>8.760 часа во годината</span></div>
+        </div>
+        <p class="stat"><b data-count="30">30</b> <small>часа. Годишно.</small></p>
+        <p>Тоа е <b>0,3%</b> од годината. А во 2 по полноќ? Никој.</p>
+      </div>
+    </div>
+    <p class="source light">Извори: Национален сојуз на глуви и наглуви; MKD.mk, Panoptikum (септ. 2026); Закон за употреба на знаковниот јазик, чл. 4; Нова Македонија. Односот 1:200 е наша пресметка (≈7.000 лица / ≈35 толкувачи, од кои повеќето не се активни). Кол-центарот со толкувачи работи 8–18 ч., работни денови.</p>
+  </div>
+</section>
+
+
+
+<!-- 5. THE KIT -->
+<section class="kit" id="solution" aria-labelledby="kit-title">
+  <div class="wrap">
+    <p class="eyebrow dark-eyebrow">РЕШЕНИЕТО Е SignSense</p>
+    <h2 id="kit-title" class="kit-title huge"><span>Знакувате.</span> <span>Звучникот зборува.</span> <span>Телефонот пишува.</span></h2>
+    <div class="kit-grid">
+      <article class="kit-card">
+        <div class="kit-art"><div class="g3" data-hand="kit"><div class="gv-pics"><img class="gv" data-pose="open" src="/SignSense/static/media/glove/open.webp" alt="" loading=lazy></div></div></div>
+        <h3>Две ракавици</h3>
+        <p class="kit-sub">Ги читаат вашите раце. 50 пати во секунда.</p>
+      </article>
+      <article class="kit-card">
+        <div class="kit-art"><i class="ring"></i><i class="ring"></i><div class="g3 kit-spk" data-speaker="kit"><div class="gv-pics"><img class="gv" data-pose="speaker" src="/SignSense/static/media/glove/speaker.webp" alt="" loading=lazy></div></div></div>
+        <h3>Звучник</h3>
+        <p class="kit-sub">Зборува за вас. Гласно и јасно.</p>
+      </article>
+      <article class="kit-card">
+        <div class="kit-art"><div class="phone kit-phone"><div class="phone-screen"><i class="island"></i><b class="ph-brand">SignSense</b><div class="ph-card"><small>СОГОВОРНИКОТ РЕЧЕ</small><i class="kit-line"></i><i class="kit-line"></i><i class="kit-line"></i></div><i class="ph-mic"></i></div></div></div>
+        <h3>Апликација</h3>
+        <p class="kit-sub">Го пишува одговорот. Голем и читлив.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 5b. EVERYWHERE -->
+<section class="everywhere dark" id="everywhere" aria-labelledby="every-title">
+  <div class="wrap">
+    <h2 id="every-title" class="huge">Секаде каде што одите.</h2>
+    <div class="every-grid">
+      <figure class="every-card"><video data-src="/SignSense/static/media/ai/sign2.mp4" poster="/SignSense/static/media/ai/sign2.webp" muted loop playsinline preload="none" aria-label="Жена со двете ракавици знакува во аптека, а фармацевтот слуша и се насмевнува."></video><figcaption><small>АПТЕКА</small>„Здраво, сакам лек за болка во главата.“</figcaption></figure>
+      <figure class="every-card"><img src="/SignSense/static/media/ai/bus.webp" alt="Млад човек со ракавицата го прашува возачот на автобус." loading="lazy" width="1536" height="1024"><figcaption><small>АВТОБУС</small>„Дали автобусот оди до центарот?“</figcaption></figure>
+      <figure class="every-card"><img src="/SignSense/static/media/ai/shop.webp" alt="Жена со ракавицата знакува во продавница за чевли." loading="lazy" width="1536" height="1024"><figcaption><small>ПРОДАВНИЦА</small>„Имате ли поголем број?“</figcaption></figure>
+      <figure class="every-card"><img src="/SignSense/static/media/ai/doctor.webp" alt="Млад човек со ракавицата знакува кај лекар." loading="lazy" width="1536" height="1024"><figcaption><small>КАЈ ЛЕКАР</small>„Ме боли глава од вчера.“</figcaption></figure>
+    </div>
+    <p class="source light">Фотографиите се генерирани со VEZILKA <b>qwen-image</b>. Не прикажуваат вистински лица.</p>
+  </div>
+</section>
+
+<!-- 5c. THE MOMENT: he speaks, she reads -->
+<section class="read dark" id="read" aria-labelledby="read-title">
+  <div class="wrap">
+    <h2 id="read-title" class="huge">Тој зборува. <span class="accent">Таа чита.</span></h2>
+    <div class="read-frame">
+      <video id="readVideo" data-src="/SignSense/static/media/ai/read.mp4" poster="/SignSense/static/media/ai/read.webp" muted loop playsinline preload="none" aria-label="Фармацевтот ѝ зборува на глува жена. Неговите зборови се појавуваат на нејзиниот телефон: Дали сте алергични на некој лек?"></video>
+      <button class="read-sound" id="readSound" aria-pressed="false">🔊 Слушни</button>
+    </div>
+    <p class="source light">Неговите зборови ги препозна VEZILKA <b>Whisper MK</b>. Сцената е генерирана со <b>qwen-image</b> и <b>h3-video</b>, гласот со <b>OmniVoice</b>.</p>
+  </div>
+</section>
+
+<!-- 6. HOW IT WORKS (pinned, scroll-driven) -->
+<section class="how" id="how" aria-labelledby="how-title">
+  <div class="how-pin">
+    <div class="wrap how-grid">
+      <div class="how-steps">
+        <p class="eyebrow dark-eyebrow">КАКО РАБОТИ</p>
+        <h2 id="how-title">Од знак до глас. За секунди.</h2>
+        <ol class="steps" id="steps">
+          <li data-step="0"><b>Знакувате</b><span>Секој прст се мери 50 пати во секунда.</span><em>сензори во секој прст</em></li>
+          <li data-step="1"><b>Ракавиците препознаваат</b><span>Не се сигурни? Прашуваат. Никогаш не погодуваат.</span><em>класификатор · 31 знак</em></li>
+          <li data-step="2"><b>Моделот гради реченица</b><span>Природен македонски, не збор по збор.</span><em>VEZILKA · qwen4-9</em></li>
+          <li data-step="3"><b>Звучникот зборува</b><span>Гласно и јасно.</span><em>VEZILKA · OmniVoice</em></li>
+          <li data-step="4"><b>Фармацевтот одговара</b><span>Нормално. Без ливче.</span><em>микрофон на телефонот</em></li>
+          <li data-step="5"><b>Телефонот пишува</b><span>Одговорот, како голем текст.</span><em>VEZILKA · Whisper MK</em></li>
+        </ol>
+      </div>
+
+      <div class="flow" id="flow" aria-hidden="true">
+        <svg class="flow-lines" viewBox="0 0 600 560" preserveAspectRatio="none">
+          <path id="flowPath" d="M120 150 L300 150 L480 150 L480 300 L480 410 L300 410 L120 410" fill="none" stroke="#cfd8d3" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+          <path id="flowPathOn" d="M120 150 L300 150 L480 150 L480 300 L480 410 L300 410 L120 410" fill="none" stroke="#0e9f8e" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+
+        <div class="node n-glove" data-node="0">
+          <div class="node-tag">Ракавици</div>
+          <div class="g3 flow-hand" data-hand="flow"><div class="gv-pics"><img class="gv" data-pose="rest" src="/SignSense/static/media/glove/rest.webp" alt="" loading=lazy></div></div>
+          <div class="mini-bars" id="miniBars"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+
+        <div class="node n-rec" data-node="1">
+          <div class="node-tag">Препознаени знаци</div>
+          <div class="gloss-row" id="glossRow">
+            <span class="g">ЗДРАВО<small>97%</small></span><span class="g">ЈАС<small>95%</small></span><span class="g g-low">ЛЕК<small>58%</small></span><span class="g">БОЛКА<small>93%</small></span><span class="g">ГЛАВА<small>96%</small></span>
+          </div>
+          <div class="didyou-mini" id="didyouMini">Дали мислевте… <b>ЛЕК</b> ✓ · АЛЕРГИЈА · ВОДА</div>
+        </div>
+
+        <div class="node n-llm" data-node="2">
+          <div class="node-tag model">VEZILKA · qwen4-9</div>
+          <div class="llm-in">ЗДРАВО · ЈАС · ЛЕК · БОЛКА · ГЛАВА</div>
+          <div class="llm-arrow">↓</div>
+          <div class="llm-out" id="llmOut" data-text="Здраво, сакам лек за болка во главата."></div>
+        </div>
+
+        <div class="node n-spk" data-node="3">
+          <div class="node-tag model">VEZILKA · OmniVoice</div>
+          <div class="spk">
+            <span class="spk-ring"></span><span class="spk-ring"></span><span class="spk-ring"></span>
+            <div class="g3 spk-3d" data-speaker="flow"><div class="gv-pics"><img class="gv" data-pose="speaker" src="/SignSense/static/media/glove/speaker.webp" alt="" loading=lazy></div></div>
+          </div>
+          <div class="eq" id="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+
+        <div class="node n-partner" data-node="4">
+          <div class="node-tag partner">Фармацевт</div>
+          <div class="partner-bubble">Дали сте алергични на некој лек?</div>
+          <div class="eq eq-blue" id="eq2"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+
+        <div class="node n-phone" data-node="5">
+          <div class="node-tag model">VEZILKA · Whisper MK</div>
+          <div class="mini-phone">
+            <div class="mp-label">ФАРМАЦЕВТ РЕЧЕ:</div>
+            <div class="mp-text" id="mpText" data-text="Дали сте алергични на некој лек?"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="how-progress" aria-hidden="true"><span id="howBar"></span></div>
+  </div>
+</section>
+
+<!-- 7. ANATOMY -->
+<section class="anatomy dark" aria-labelledby="anat-title">
+  <div class="wrap split anat-split">
+    <div>
+      <p class="eyebrow">ХАРДВЕРОТ</p>
+      <h2 id="anat-title" class="huge">Две раце. Десет сензори. <span class="accent">Еден глас.</span></h2>
+      <div class="anat-list" id="anatList">
+        <button class="anat-item active" data-part="flex"><b>Моќна комбинација на сензори</b><span>По еден на секој прст, на двете раце. 50 мерења во секунда.</span></button>
+        <button class="anat-item" data-part="imu"><b>IMU</b><span>Знае каде се рацете и како се движат.</span></button>
+        <button class="anat-item" data-part="esp"><b>Real-time процесирање + BLE</b><span>Препознава во самите ракавици. Никогаш не праќа видео.</span></button>
+        <button class="anat-item" data-part="spk"><b>Звучник</b><span>Вашиот глас. Гласно и јасно.</span></button>
+      </div>
+      <p class="tiny">3D-моделот е концепт-визуелизација.</p>
+    </div>
+    <div class="anat-art" id="anatArt">
+      <div class="turn" id="turn" tabindex="0" role="slider" aria-label="Завртете ги ракавиците" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0">
+        <img src="/SignSense/static/media/glove/turn/00.webp" alt="Двете ракавици SignSense" loading="lazy" draggable="false" width="1000" height="700">
+        <canvas width="1000" height="700"></canvas>
+        <span class="turn-hint">↔ Повлечете и завртете</span>
+      </div>
+      <div class="g3 anat-spk" data-speaker="anat"><div class="gv-pics"><img class="gv" data-pose="speaker" src="/SignSense/static/media/glove/speaker.webp" alt="Звучник" loading=lazy></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. UNDER THE HOOD: VEZILKA -->
+<section class="stack" aria-labelledby="stack-title">
+  <div class="wrap">
+    <p class="eyebrow dark-eyebrow">ПОД ХАУБАТА</p>
+    <div class="stack-head">
+      <div>
+        <h2 id="stack-title" class="huge">Македонски модели. Македонски глас.</h2>
+        <p class="lead-sm dark-lead">Секој ВИ-модел тука е VEZILKA. Без исклучок.</p>
+      </div>
+      <figure class="broll"><video data-src="/SignSense/static/media/ai/hands2.mp4" poster="/SignSense/static/media/ai/hands2.webp" muted loop playsinline preload="none" aria-label="Генериран клип: две раце со роботски ракавици знакуваат"></video><figcaption>Генерирано со VEZILKA h3-video</figcaption></figure>
+    </div>
+    <div class="stack-grid">
+      <article class="model-card" data-k="llm"><span class="dot"></span><h3>qwen4-9</h3><p class="role">Глоси → природна реченица</p><code>ЈАС · БОЛКА · ГЛАВА → „Ме боли глава.“</code></article>
+      <article class="model-card" data-k="tts"><span class="dot"></span><h3>OmniVoice</h3><p class="role">Текст → македонски глас</p><code>„Ме боли глава.“ → 🔊</code></article>
+      <article class="model-card" data-k="asr"><span class="dot"></span><h3>Whisper MK</h3><p class="role">Говор → текст на телефонот</p><code>🎙 → „Од кога ве боли?“</code></article>
+    </div>
+  </div>
+</section>
+
+<!-- 9. THE DEMO -->
+<section class="demos" id="demo" aria-labelledby="demo-title">
+  <div class="wrap">
+    <p class="eyebrow dark-eyebrow">ДЕМО ВО ЖИВО · МОДЕЛИ НА VEZILKA</p>
+    <h2 id="demo-title" class="huge">Работи. Денес. Видете.</h2>
+    <div class="demo-grid">
+      <a class="demo-card" href="/SignSense/demo.html?demo=apteka"><img src="/SignSense/static/media/ai/sign2.webp" alt="" loading="lazy" width="1100" height="733"><span class="dc-play">▶</span><span class="dc-text"><b>Аптека</b>„Здраво, сакам лек за болка во главата.“</span></a>
+      <a class="demo-card" href="/SignSense/demo.html?demo=avtobus"><img src="/SignSense/static/media/ai/bus.webp" alt="" loading="lazy" width="1100" height="733"><span class="dc-play">▶</span><span class="dc-text"><b>Автобус</b>„Дали автобусот оди до центарот?“</span></a>
+      <a class="demo-card" href="/SignSense/demo.html?demo=prodavnica"><img src="/SignSense/static/media/ai/shop.webp" alt="" loading="lazy" width="1100" height="733"><span class="dc-play">▶</span><span class="dc-text"><b>Продавница</b>„Дали имате поголема?“</span></a>
+      <a class="demo-card" href="/SignSense/demo.html?demo=lekar"><img src="/SignSense/static/media/ai/doctor.webp" alt="" loading="lazy" width="1100" height="733"><span class="dc-play">▶</span><span class="dc-text"><b>Лекар</b>„Здраво, ме боли глава.“</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 10. VIDEO -->
+<section class="video dark" id="video" aria-labelledby="video-title">
+  <div class="wrap narrow">
+    <p class="eyebrow">ВИДЕО</p>
+    <h2 id="video-title" class="huge">Една минута. Сè е јасно.</h2>
+    <div class="video-frame">
+      <video id="promoVideo" controls preload="none" playsinline poster="/SignSense/static/media/poster.jpg">
+        <source src="/SignSense/static/media/signsense.mp4" type="video/mp4">
+      </video>
+    </div>
+    <p class="tiny center">Сè е направено со VEZILKA: гласовите со <b>OmniVoice</b>, фотографиите со <b>qwen-image</b>, клиповите со <b>h3-video</b>. Концепт-визуелизација на комплетот.</p>
+  </div>
+</section>
+
+<!-- 11. HOW IT REACHES PEOPLE -->
+<section class="state dark" id="model" aria-labelledby="state-title">
+  <div class="wrap">
+    <h2 id="state-title" class="huge">Од нас <span class="accent">до секој глув човек.</span></h2>
+    <div class="state-flow" id="stateFlow">
+      <article class="state-card"><span class="ico">🏛️</span><h3>Државата</h3><p class="role">Го вклучува</p><p>Комплетот станува признато помагало.</p></article>
+      <span class="state-arrow">→</span>
+      <article class="state-card"><span class="ico">🤝</span><h3>Сојузот на глуви</h3><p class="role">Го подесува</p><p>17 здруженија. Секој комплет по мерка.</p></article>
+      <span class="state-arrow">→</span>
+      <article class="state-card"><span class="ico">🗣️</span><h3>Човекот</h3><p class="role">Добива глас</p><p>Секаде. Секој ден.</p></article>
+    </div>
+    <p class="source light">Предлог-модел. Националниот сојуз на глуви и наглуви има 17 здруженија-членки.</p>
+  </div>
+</section>
+
+<!-- 13. PROOF -->
+<section class="proof" aria-labelledby="proof-title">
+  <div class="wrap">
+    <p class="eyebrow dark-eyebrow">ДОКАЗИ</p>
+    <h2 id="proof-title" class="huge">Ова не е научна фантастика.</h2>
+    <div class="proof-grid">
+      <div class="proof-card"><p class="stat dark-stat"><b data-count="98.63" data-dec="2">98,63</b>%</p><p>точност на ракавица со сензори</p><small>UCLA, Nature Electronics 2020</small></div>
+      <div class="proof-card"><p class="stat dark-stat"><b data-count="94">94</b>%</p><p>кога системот е калибриран на еден корисник (наспроти 87% кај нови)</p><small>преглед на студии, arXiv 2204.03328</small></div>
+      <div class="proof-card"><p class="stat dark-stat"><b data-count="4.5" data-dec="1">4,5</b>%</p><p>грешка (WER) на македонски говор</p><small>VEZILKA Whisper large-v3-turbo MK</small></div>
+      <div class="proof-card"><p class="stat dark-stat">1–3 s</p><p>од знак до изговорена реченица</p><small>наша проценка за целиот циклус</small></div>
+    </div>
+    
+  </div>
+</section>
+
+<!-- 14. RESPONSIBLE -->
+<section class="resp" aria-labelledby="resp-title">
+  <div class="wrap">
+    <p class="eyebrow dark-eyebrow">ОДГОВОРНО ПО ДИЗАЈН</p>
+    <h2 id="resp-title" class="huge">Ништо за нас, без нас.</h2>
+    <div class="resp-grid">
+      <article><span class="ico">🤲</span><h3>Со заедницата</h3><p>Знаците во демото се илустративни. Вистинските ќе ги снимаме заедно со глувата заедница.</p></article>
+      <article><span class="ico">👤</span><h3>Помош, не замена</h3><p>За суд, дијагноза или договор: толкувач. SignSense е за секојдневното.</p></article>
+      <article><span class="ico">❓</span><h3>Без погодување</h3><p>Не се сигурни? Прашуваат „Дали мислевте…?“.</p></article>
+      <article><span class="ico">🔒</span><h3>Приватност</h3><p>Без камера во производот. Без чување.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 15. ROADMAP + ASK -->
+<section class="road dark" id="roadmap" aria-labelledby="road-title">
+  <div class="wrap">
+    <p class="eyebrow">ПАТОТ ПРЕД НАС</p>
+    <h2 id="road-title" class="huge">Од хакатон до глас за секого.</h2>
+    <ol class="timeline" id="timeline">
+      <li><span class="when">СЕГА</span><b>Прототип</b><p>31 знак. 4 сценарија. Живи модели.</p></li>
+      <li><span class="when">1–3 МЕСЕЦИ</span><b>20 комплети</b><p>Пилот со Националниот сојуз.</p></li>
+      <li><span class="when">4–12 МЕСЕЦИ</span><b>300 знаци</b><p>Целото секојдневие.</p></li>
+      <li><span class="when">ГОДИНА 2</span><b>За секого</b><p>Комплетот на листата помагала.</p></li>
+    </ol>
+    <div class="ask">
+      <p class="eyebrow">БАРАМЕ</p>
+      <p class="ask-text">3 месеци во VEZILKA. 20 комплети. <span class="accent">Еден разговор со државата.</span></p>
+      <div class="cta-row center"><a class="btn" href="/SignSense/demo.html?demo=apteka">Видете го демото</a><a class="btn btn-ghost" href="#video">▶ Видео</a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="brand"><svg class="logo"><use href="#logo"/></svg><span>SignSense</span></div>
+    <p>Тим 53 · АЈ ХАК – VEZILKA Хакатон 2026 · Јазик и говор · Здравство · Доверлива ВИ</p>
+    <p class="tiny"><b>Концепт-прототип:</b> ракавиците и звучникот се симулирани на екранот. Реченицата, гласот и препознавањето говор работат во живо преку моделите на VEZILKA. Ништо не се зачувува.</p>
+  </div>
+</footer>
+
+<script src="/SignSense/static/vendor/gsap.min.js"></script>
+<script src="/SignSense/static/vendor/ScrollTrigger.min.js"></script>
+<script src="/SignSense/static/glove.js"></script>
+<script src="/SignSense/static/landing.js"></script>
+</body>
+</html>
