@@ -1,7 +1,7 @@
 # SOLUTION.md
 
 **Тим / Team:** Тим 53 – SignSense
-**Членови / Members:** [ВНЕСЕТЕ ГИ ИМИЊАТА ТУКА]
+**Членови / Members:** Петар Цаноски и Магдалена Станковска
 **Тема и предизвик / Theme and challenge:** 2. Македонски јазик и говор: гласовен асистент за глуви лица (поврзано со 6. Здравство и 11. Доверлива ВИ)
 
 ## 1. Идеја / Idea
@@ -34,14 +34,11 @@ FastAPI сервер и веб-страница, во Docker, поставени
 **Искрено:** ракавиците и звучникот се симулирани на екранот. Јазичните и говорните модели работат во живо.
 
 ## 6. Линк до решението / Link to the solution
-- **Апликација или сервис / App or service:** https://github.com/petarcanoski/SignSense (јавно)
+- **Апликација или сервис / App or service:** https://canoski.com/SignSense/ (јавно, без најава)
 - **Како да се проба / How to try it:**
-  1. Видео, 1 минута: https://cdn.jsdelivr.net/gh/petarcanoski/SignSense@main/app/static/media/signsense.mp4
-  2. Демо, без најава и без клуч:
-     `git clone https://github.com/petarcanoski/SignSense && cd SignSense`
-     `docker build -t signsense . && docker run -p 8000:8000 signsense`
-     Отворете http://localhost:8000/demo и изберете **Аптека**. Без клуч се слушаат снимени гласови.
-  - RepoRun (само за тимот): https://team53--ajhak.reporun.finki.net.mk
+  1. Отворете https://canoski.com/SignSense/demo.html и кликнете **Аптека**, **Автобус**, **Продавница** или **Лекар**. Вклучете звук.
+  2. Видео од 1 минута: на страницата, во делот „Видео“.
+  - Јавната верзија пушта снимени одговори од моделите на VEZILKA, означени со „снимено“. Во живо работи на RepoRun (само за тимот): https://team53--ajhak.reporun.finki.net.mk
 - **Код (опционално) / Code (optional):** https://github.com/petarcanoski/SignSense
 
 ## 7. Што следува во недела / Next steps for Sunday
