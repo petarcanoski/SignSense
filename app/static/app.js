@@ -335,7 +335,7 @@ async function speak(text, role, alive, onAudio) {
 /* ------------------------------------------------------------------ */
 /* 8. Conversation log                                                 */
 /* ------------------------------------------------------------------ */
-const SRC = { demo: "симулиран соговорник", "vezilka-llm": "VEZILKA qwen4-9", fallback: "резервни правила", offline: "офлајн", "vezilka-tts": "VEZILKA OmniVoice", "vezilka-saved": "VEZILKA OmniVoice (снимено)", none: "само текст", "vezilka-asr": "VEZILKA Whisper MK" };
+const SRC = { demo: "симулиран соговорник", "vezilka-llm": "VEZILKA qwen4-9", fallback: "резервни правила", offline: "офлајн", "vezilka-tts": "VEZILKA OmniVoice", "vezilka-saved": "VEZILKA OmniVoice (снимено)", none: "само текст", "vezilka-asr": "VEZILKA Whisper MK", "vezilka-llm-saved": "VEZILKA qwen4-9 (снимено)", "vezilka-asr-saved": "VEZILKA Whisper MK (снимено)" };
 function logMsg(kind, html) {
   const log = $("log");
   log.querySelector(".empty")?.remove();
@@ -393,7 +393,7 @@ async function partnerSays(line, alive) {
   const text = ok ? h.text[0].toUpperCase() + h.text.slice(1) : line, words = text.split(" ");
   for (let i = 1; i <= words.length; i++) { if (!alive()) return; $("bigreadText").textContent = words.slice(0, i).join(" "); await sleep(110); }
   lastDoctor = line;
-  logMsg("doctor", `<div class="who">${esc(partnerName())} · на телефонот</div><div class="text">${esc(text)}</div><div class="meta"><span>🎙 ${ok ? `${SRC["vezilka-asr"]} · ${(h.ms / 1000).toFixed(2)} s` : SRC.demo}</span></div>`);
+  logMsg("doctor", `<div class="who">${esc(partnerName())} · на телефонот</div><div class="text">${esc(text)}</div><div class="meta"><span>🎙 ${ok ? `${SRC[h.source] || SRC["vezilka-asr"]} · ${(h.ms / 1000).toFixed(2)} s` : SRC.demo}</span></div>`);
   await s.ended;
   $("phoneWave").classList.remove("on");
 }
