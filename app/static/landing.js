@@ -12,11 +12,11 @@ const HAS_GSAP = typeof window.gsap !== "undefined";
 if (HAS_GSAP) gsap.registerPlugin(ScrollTrigger);
 
 /* ------------------------------------------------------------------ */
-/* Gloves + speaker: pictures first; only the anatomy loads live 3D    */
+/* Gloves + speaker: pre-rendered pictures of the 3D model             */
 /* ------------------------------------------------------------------ */
 const { SHAPES, mount, setFlex, setPose, mixShape, mixPair, ease, preload } = window.SSGlove;
 const HANDS = {}, SPK = {};
-$$("[data-hand]").forEach((el) => (HANDS[el.dataset.hand] = mount(el, el.dataset.hand === "anat" ? { live: true, yaw: -10, pitch: 4, drag: true, sway: .5 } : {})));
+$$("[data-hand]").forEach((el) => (HANDS[el.dataset.hand] = mount(el)));
 $$("[data-speaker]").forEach((el) => (SPK[el.dataset.speaker] = mount(el, { model: "speaker" })));
 
 /* ------------------------------------------------------------------ */
@@ -185,45 +185,54 @@ function setupHow() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Anatomy: highlight one part at a time                               */
+/* Hardware: the gloves can be turned all the way around.              */
+/* 60 pictures of the 3D model, so it works without a graphics card.    */
 /* ------------------------------------------------------------------ */
-(function anatomy() {
-  const art = $("#anatArt"), items = $$(".anat-item"), hand = HANDS.anat;
-  if (!art) return;
-  let userPicked = false, idx = 0;
-  const parts = items.map((b) => b.dataset.part);
-  const show = (part) => {
-    art.dataset.part = part;
-    setPose(hand, { highlight: part }); setPose(SPK.anat, { level: part === "spk" ? .8 : 0 });
-    $$(".anat-pins g").forEach((p) => p.classList.toggle("hl", p.dataset.part === part));
-    items.forEach((b) => b.classList.toggle("active", b.dataset.part === part));
-  };
-  // callout pins follow the real 3D parts, also while the glove is being dragged
-  const svg = $(".anat-pins"), LABEL = { flex: ["Сензори", .5, .10, -10], imu: ["IMU", .5, .80, 20], esp: ["ESP32 + BLE", .5, .90, 20] };
-  svg.innerHTML = Object.entries(LABEL).map(([k, [txt]]) => `<g data-part="${k}"><line/><circle r="7"/><text text-anchor="middle">${txt}</text></g>`).join("");
-  const pins = Object.fromEntries($$("g", svg).map((g) => [g.dataset.part, { l: $("line", g), c: $("circle", g), t: $("text", g) }]));
-  const at = (el, o) => { for (const k in o) el.setAttribute(k, o[k]); };
-  hand.onAnchors = (a) => {
-    const W = hand.el.clientWidth, H = hand.el.clientHeight;
-    for (const [k, [, lx, ly, dy]] of Object.entries(LABEL)) {
-      const x = a[k][0] * W, y = a[k][1] * H, X = lx * W, Y = ly * H, p = pins[k];
-      at(p.c, { cx: x, cy: y }); at(p.l, { x1: x, y1: y, x2: X, y2: Y }); at(p.t, { x: X, y: Y + dy });
-    }
-  };
-  // the pins also fit the still picture, before (or without) live 3D
-  const still = () => {
-    if (hand.live3d) return;
-    const W = hand.el.clientWidth, H = hand.el.clientHeight, k = Math.min(W / 900, H / 630), w = 900 * k / W, h = 630 * k / H; // picture is 900x630, centred
-    hand.onAnchors(Object.fromEntries(Object.entries({ flex: [.76, .25], imu: [.80, .58], esp: [.78, .89] }).map(([n, [x, y]]) => [n, [(1 - w) / 2 + x * w, (1 - h) / 2 + y * h]])));
-  };
-  still(); addEventListener("resize", still);
-  items.forEach((b) => (b.onclick = () => { userPicked = true; show(b.dataset.part); }));
-  show(parts[0]);
-  if (!REDUCED) setInterval(() => { if (!userPicked) { idx = (idx + 1) % parts.length; show(parts[idx]); } }, 2600);
-  if (HAS_GSAP && !REDUCED) {
-    const o = { t: 0 };
-    gsap.to(o, { t: 1, duration: 2.4, yoyo: true, repeat: -1, ease: "sine.inOut", onUpdate: () => { const f = SHAPES["РЕСТ"].map((v) => v + o.t * .22); if (hand.live3d) setFlex(hand, f, f); } });
+(function hardware() {
+  const el = $("#turn"); if (!el) return;
+  const N = 60, STEP = 360 / N, still = $("img", el), cv = $("canvas", el), g = cv.getContext("2d"), art = $("#anatArt"), items = $$(".anat-item");
+  const SIDE = { flex: 0, imu: -18, esp: 24, spk: 0 }; // the view that shows each part best
+  let pics = null, ready = 0, angle = 0, speed = 0, target = null, drag = null, touched = false, seen = false, shown = -1, last = 0;
+
+  function load() {
+    if (pics) return;
+    pics = Array.from({ length: N }, (_, i) => { const im = new Image(); im.decoding = "async"; im.onload = () => { im.ok = true; ready++; shown = -1; }; im.src = `/static/media/glove/turn/${String(i).padStart(2, "0")}.webp`; return im; });
   }
+  function paint() {
+    const a = ((angle % 360) + 360) % 360, want = Math.round(a / STEP) % N;
+    if (!pics || want === shown) return;
+    let k = want; // a picture that has not loaded yet is replaced by the nearest one
+    for (let d = 1; !pics[k].ok && d <= N / 2; d++) k = pics[(want + d) % N].ok ? (want + d) % N : (want - d + N) % N;
+    if (!pics[k].ok) return;
+    g.clearRect(0, 0, 1000, 700); g.drawImage(pics[k], 0, 0, 1000, 700); still.style.visibility = "hidden";
+    shown = k === want ? want : -1; el.setAttribute("aria-valuenow", Math.round(a) % 360);
+  }
+  (function frame(t) {
+    requestAnimationFrame(frame);
+    const dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
+    if (!seen || document.hidden) return;
+    if (!drag) {
+      if (target !== null) { const d = target - angle; angle += d * Math.min(1, dt * 6); if (Math.abs(d) < .5) { angle = target; target = null; speed = 0; } }
+      else if (Math.abs(speed) > 2) { angle += speed * dt; speed *= Math.exp(-2.6 * dt); } // glides to a stop
+      else if (!touched && !REDUCED && ready === N) angle += 14 * dt;                     // turns by itself until someone takes over
+    }
+    paint();
+  })(0);
+  const mine = () => { if (!touched) { touched = true; el.classList.add("used"); } target = null; };
+  el.addEventListener("pointerdown", (e) => { load(); mine(); drag = { x: e.clientX, t: e.timeStamp }; speed = 0; el.setPointerCapture(e.pointerId); el.classList.add("grab"); });
+  el.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const d = (e.clientX - drag.x) * 300 / el.clientWidth, dt = Math.max(8, e.timeStamp - drag.t) / 1000; // the whole width = 300 degrees
+    angle += d; speed = .7 * Math.max(-500, Math.min(500, d / dt)) + .3 * speed; drag = { x: e.clientX, t: e.timeStamp };
+  });
+  const drop = (e) => { if (!drag) return; if (e.timeStamp - drag.t > 90) speed = 0; drag = null; el.classList.remove("grab"); };
+  ["pointerup", "pointercancel"].forEach((n) => el.addEventListener(n, drop));
+  el.addEventListener("keydown", (e) => { const d = { ArrowLeft: -30, ArrowRight: 30 }[e.key]; if (d) { e.preventDefault(); load(); const from = target ?? angle; mine(); target = from + d; } });
+  items.forEach((b) => (b.onclick = () => {
+    items.forEach((x) => x.classList.toggle("active", x === b)); art.dataset.part = b.dataset.part; load(); mine(); speed = 0;
+    const side = SIDE[b.dataset.part]; target = side + 360 * Math.round((angle - side) / 360); // the short way round
+  }));
+  new IntersectionObserver((e) => { seen = e[0].isIntersecting; if (seen) load(); }, { rootMargin: "400px" }).observe(el);
 })();
 
 /* ------------------------------------------------------------------ */

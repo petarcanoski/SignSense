@@ -257,23 +257,25 @@
 
 <!-- 7. ANATOMY -->
 <section class="anatomy dark" aria-labelledby="anat-title">
-  <div class="wrap split">
+  <div class="wrap split anat-split">
     <div>
       <p class="eyebrow">ХАРДВЕРОТ</p>
       <h2 id="anat-title" class="huge">Две раце. Десет сензори. <span class="accent">Еден глас.</span></h2>
       <div class="anat-list" id="anatList">
-        <button class="anat-item active" data-part="flex"><b>Сензори за свиткување</b><span>По еден на секој прст, на двете раце. 50 мерења во секунда.</span></button>
+        <button class="anat-item active" data-part="flex"><b>Моќна комбинација на сензори</b><span>По еден на секој прст, на двете раце. 50 мерења во секунда.</span></button>
         <button class="anat-item" data-part="imu"><b>IMU</b><span>Знае каде се рацете и како се движат.</span></button>
-        <button class="anat-item" data-part="esp"><b>ESP32 + BLE</b><span>Препознава во самите ракавици. Никогаш не праќа видео.</span></button>
+        <button class="anat-item" data-part="esp"><b>Real-time процесирање + BLE</b><span>Препознава во самите ракавици. Никогаш не праќа видео.</span></button>
         <button class="anat-item" data-part="spk"><b>Звучник</b><span>Вашиот глас. Гласно и јасно.</span></button>
       </div>
       <p class="tiny">3D-моделот е концепт-визуелизација.</p>
     </div>
     <div class="anat-art" id="anatArt">
-      <div class="g3 anat-glove" data-hand="anat"><div class="gv-pics"><img class="gv" data-pose="rest" src="/static/media/glove/rest.webp" alt="" loading=lazy></div></div>
-      <div class="g3 anat-spk" data-speaker="anat"><div class="gv-pics"><img class="gv" data-pose="speaker" src="/static/media/glove/speaker.webp" alt="" loading=lazy></div></div>
-      <svg class="anat-pins" aria-hidden="true"></svg>
-      <p class="drag-hint">↺ Повлечете за да ги завртите</p>
+      <div class="turn" id="turn" tabindex="0" role="slider" aria-label="Завртете ги ракавиците" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0">
+        <img src="/static/media/glove/turn/00.webp" alt="Двете ракавици SignSense" loading="lazy" draggable="false" width="1000" height="700">
+        <canvas width="1000" height="700"></canvas>
+        <span class="turn-hint">↔ Повлечете и завртете</span>
+      </div>
+      <div class="g3 anat-spk" data-speaker="anat"><div class="gv-pics"><img class="gv" data-pose="speaker" src="/static/media/glove/speaker.webp" alt="Звучник" loading=lazy></div></div>
     </div>
   </div>
 </section>

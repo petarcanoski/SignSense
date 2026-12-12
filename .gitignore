@@ -14,3 +14,4 @@ __pycache__/
 *.pdf
 *.pptx
 Resources.md
+app/static/_t/

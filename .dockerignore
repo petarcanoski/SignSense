@@ -8,3 +8,4 @@ __pycache__
 docs
 .stack-data
 keys.png
+app/static/_t/

@@ -259,6 +259,7 @@ async function init() {
       h.cur = ease(h.cur, h.flex); h.curL = ease(h.curL, h.flexL);
       const pair = !o.single; left.visible = pair;
       right.position.x = pair ? .98 : 0; left.position.x = -.98; right.rotation.z = pair ? -.07 : 0; left.rotation.z = .07;
+      right.rotation.y = left.rotation.y = (h.spin || 0) * D; // each glove turns around its own centre (recorded for the turntable)
       const hl = h.highlight, pulse = 1 + .5 * Math.sin(time * 5);
       glowK = hl && hl !== "flex" ? .45 : 1; [...halos, ...halosL].forEach((m) => (m.opacity = hl === "flex" ? .5 * pulse + .3 : hl ? .2 : .5));
       pose(h.cur); if (pair) pose(h.curL, JL, stripsL, halosL);
